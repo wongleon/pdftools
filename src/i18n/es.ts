@@ -136,7 +136,7 @@ export const es: Messages = {
     compress: { label: 'Comprimir PDF', description: 'Reduce el tamaño de un PDF para que entre en el límite de un correo o de un formulario.' },
     ocr: {
       label: 'OCR: PDF con texto buscable',
-      description: 'Reconoce el texto de escaneos y fotos para poder buscarlo, seleccionarlo y copiarlo. En polaco e inglés.',
+      description: 'Reconoce el texto de escaneos y fotos para poder buscarlo, seleccionarlo y copiarlo. En chino simplificado, polaco e inglés.',
     },
     'images-to-pdf': {
       label: 'Imágenes a PDF',
@@ -301,7 +301,7 @@ export const es: Messages = {
   compress: {
     level: 'Nivel',
     losslessHint: 'Conserva el texto y la calidad; el archivo solo se vuelve a escribir. El ahorro suele ser pequeño.',
-    rasterHint: 'Las páginas se convierten en imágenes: mucho ahorro, pero el texto ya no se puede seleccionar ni buscar. Lo mejor para escaneos.',
+    rasterHint: 'El texto sigue siendo seleccionable y buscable; solo se recomprimen las imágenes incrustadas. Un nivel más fuerte implica menos resolución y calidad.',
     lossless: 'Sin pérdida',
     light: 'Ligero',
     recommended: 'Recomendado',
@@ -429,6 +429,7 @@ export const es: Messages = {
     addHint: 'Varias imágenes se unen en un solo PDF, en este orden',
     onePdf: 'Añade los archivos PDF de uno en uno (o solo imágenes).',
     language: 'Idioma',
+    chineseSimplified: 'Chino simplificado',
     polishEnglish: 'Polaco + inglés',
     polish: 'Polaco',
     english: 'Inglés',
@@ -607,13 +608,6 @@ export const es: Messages = {
       'Usa cualquier herramienta.',
       `Todas las peticiones van a ${host} o son direcciones blob: o data: creadas en memoria. Ninguna lleva tu archivo. Cualquier otra aparecería como bloqueada, con un error de Content-Security-Policy en la consola.`,
     ],
-  },
-
-  supportNote: {
-    savedTime: '¿Te hemos ahorrado algo de tiempo?',
-    star: 'Dale una estrella en GitHub',
-    kofi: 'Apóyanos en Ko-fi',
-    dismiss: 'Cerrar',
   },
 
   editor: {

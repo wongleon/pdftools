@@ -169,6 +169,7 @@ test('OCR result is saved through the native Save dialog', async ({ app }) => {
   test.setTimeout(180_000);
   const { page } = app;
   await openTool(page, 'ocr');
+  await page.getByRole('radio', { name: 'Polish + English', exact: true }).click();
   await page.locator('.file-drop input').setInputFiles(await makePng(page, 'scan.png', 'text', 'FAKTURA VAT 2026\nBiałystok, ul. Żurawia'));
   await page.locator('.run-bar .btn.primary').click();
   await expect(page.locator('.text-output')).toHaveValue(/Białystok/, { timeout: 150_000 });

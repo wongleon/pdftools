@@ -127,7 +127,7 @@ export const zh: Messages = {
     compress: { label: '压缩 PDF', description: '缩小 PDF，以满足电子邮件或上传的大小限制。' },
     ocr: {
       label: 'OCR：可搜索的 PDF',
-      description: '识别扫描件和照片中的文字，使其可以被搜索、选中和复制。支持波兰语和英语。',
+      description: '识别扫描件和照片中的文字，使其可以被搜索、选中和复制。支持简体中文、波兰语和英语。',
     },
     'images-to-pdf': { label: '图片转 PDF', description: '将 JPG、PNG、WebP 或 iPhone HEIC 照片转换为一个 PDF，每页一张图片。' },
     'pdf-to-images': { label: 'PDF 转图片', description: '将每一页或选中的页面保存为 JPG 或 PNG 图片。' },
@@ -283,7 +283,7 @@ export const zh: Messages = {
   compress: {
     level: '压缩级别',
     losslessHint: '保留文字和质量，仅重新打包文件。通常节省的空间很小。',
-    rasterHint: '页面会转换为图片：节省空间明显，但文字将无法选中或搜索。最适合扫描件。',
+    rasterHint: '文字仍可选中和搜索，只重新压缩内嵌图片。级别越高，图片的分辨率和质量越低。',
     lossless: '无损',
     light: '轻度',
     recommended: '推荐',
@@ -413,6 +413,7 @@ export const zh: Messages = {
     addHint: '多张图片会按此顺序合并为一个 PDF',
     onePdf: '请一次添加一个 PDF（或只添加图片）。',
     language: '语言',
+    chineseSimplified: '简体中文',
     polishEnglish: '波兰语 + 英语',
     polish: '波兰语',
     english: '英语',
@@ -588,13 +589,6 @@ export const zh: Messages = {
       '使用任意工具。',
       `所有请求要么发往 ${host}，要么是内存中构建的 blob: 或 data: URL。它们都不会携带你的文件。其他任何请求都会显示为已阻止，并在控制台中出现 Content-Security-Policy 错误。`,
     ],
-  },
-
-  supportNote: {
-    savedTime: '帮你节省了时间？',
-    star: '在 GitHub 上加星标',
-    kofi: '在 Ko-fi 上支持',
-    dismiss: '关闭',
   },
 
   editor: {

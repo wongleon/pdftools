@@ -3037,6 +3037,7 @@ copy of the Program in return for a fee.
 The following npm packages may be included in this product:
 
  - @napi-rs/canvas-win32-x64-msvc@0.1.100
+ - @tesseract.js-data/chi_sim@1.0.0
  - @tesseract.js-data/eng@1.0.0
  - @tesseract.js-data/pol@1.0.0
  - brotli@1.3.3
@@ -8574,7 +8575,7 @@ Public License instead of this License.  But first, please read
 
 
 -------------------------------------------------------------------------------
-Tesseract trained data (@tesseract.js-data/eng, @tesseract.js-data/pol)
+Tesseract trained data (@tesseract.js-data/chi_sim, @tesseract.js-data/eng, @tesseract.js-data/pol)
 -------------------------------------------------------------------------------
 
 The language data comes from https://github.com/tesseract-ocr/tessdata_best

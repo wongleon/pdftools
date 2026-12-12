@@ -136,7 +136,7 @@ export const de: Messages = {
     compress: { label: 'PDF komprimieren', description: 'Eine PDF-Datei verkleinern, damit sie in das Limit einer E-Mail oder eines Formulars passt.' },
     ocr: {
       label: 'OCR: durchsuchbares PDF',
-      description: 'Text in Scans und Fotos erkennen, damit er gesucht, markiert und kopiert werden kann. Polnisch und Englisch.',
+      description: 'Text in Scans und Fotos erkennen, damit er gesucht, markiert und kopiert werden kann. Vereinfachtes Chinesisch, Polnisch und Englisch.',
     },
     'images-to-pdf': {
       label: 'Bilder zu PDF',
@@ -298,7 +298,7 @@ export const de: Messages = {
   compress: {
     level: 'Stufe',
     losslessHint: 'Behält Text und Qualität; die Datei wird nur neu geschrieben. Die Ersparnis ist meist klein.',
-    rasterHint: 'Die Seiten werden zu Bildern: große Ersparnis, aber der Text lässt sich nicht mehr markieren oder suchen. Am besten für Scans.',
+    rasterHint: 'Der Text bleibt markierbar und durchsuchbar; nur die eingebetteten Bilder werden neu komprimiert. Eine stärkere Stufe bedeutet weniger Auflösung und Qualität.',
     lossless: 'Verlustfrei',
     light: 'Leicht',
     recommended: 'Empfohlen',
@@ -426,6 +426,7 @@ export const de: Messages = {
     addHint: 'Mehrere Bilder werden in dieser Reihenfolge zu einem PDF',
     onePdf: 'Fügen Sie PDF-Dateien einzeln hinzu (oder nur Bilder).',
     language: 'Sprache',
+    chineseSimplified: 'Vereinfachtes Chinesisch',
     polishEnglish: 'Polnisch + Englisch',
     polish: 'Polnisch',
     english: 'Englisch',
@@ -604,13 +605,6 @@ export const de: Messages = {
       'Nutzen Sie ein beliebiges Werkzeug.',
       `Jede Anfrage geht an ${host} oder ist eine blob:- oder data:-Adresse aus dem Speicher. Keine davon enthält Ihre Datei. Jede andere wäre als blockiert zu sehen, mit einem Content-Security-Policy-Fehler in der Konsole.`,
     ],
-  },
-
-  supportNote: {
-    savedTime: 'Zeit gespart?',
-    star: 'Stern auf GitHub geben',
-    kofi: 'Auf Ko-fi unterstützen',
-    dismiss: 'Schließen',
   },
 
   editor: {

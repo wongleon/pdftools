@@ -1,6 +1,8 @@
-import * as pdfjs from 'pdfjs-dist';
+// 使用 legacy 构建：modern 构建直接依赖 Map.prototype.getOrInsertComputed 等新提案方法，
+// 浏览器不支持时会抛 "getOrInsertComputed is not a function"。legacy 构建内置了这些 polyfill。
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from 'pdfjs-dist';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import type { PageInfo, Rotation, Source } from '../types';
 import { tr } from '../i18n';
 

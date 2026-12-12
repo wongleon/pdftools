@@ -15,7 +15,7 @@ export const ocrUtility: Utility = {
   group: 'convert',
   Component: function Ocr({ ctx }) {
     const [files, setFiles] = useState<File[]>([]);
-    const [langs, setLangs] = useState<OcrLanguage[]>(['pol', 'eng']);
+    const [langs, setLangs] = useState<OcrLanguage[]>(['chi_sim']);
     const [dpi, setDpi] = useState(300);
     const [skip, setSkip] = useState(true);
     const [status, setStatus] = useState('');
@@ -43,6 +43,7 @@ export const ocrUtility: Utility = {
             value={langs.join('+')}
             onChange={(v) => setLangs(v.split('+') as OcrLanguage[])}
             options={[
+              { value: 'chi_sim', label: t.chineseSimplified },
               { value: 'pol+eng', label: t.polishEnglish },
               { value: 'pol', label: t.polish },
               { value: 'eng', label: t.english },

@@ -134,7 +134,7 @@ export const en = {
     compress: { label: 'Compress PDF', description: 'Make a PDF smaller for e-mail or upload limits.' },
     ocr: {
       label: 'OCR: searchable PDF',
-      description: 'Recognise text in scans and photos so it can be searched, selected and copied. Polish and English.',
+      description: 'Recognise text in scans and photos so it can be searched, selected and copied. Simplified Chinese, Polish and English.',
     },
     'images-to-pdf': { label: 'Images to PDF', description: 'Turn JPG, PNG, WebP or iPhone HEIC photos into one PDF, one image per page.' },
     'pdf-to-images': { label: 'PDF to images', description: 'Save every page, or selected pages, as JPG or PNG images.' },
@@ -290,7 +290,7 @@ export const en = {
   compress: {
     level: 'Level',
     losslessHint: 'Keeps text and quality; repacks the file. Savings are usually small.',
-    rasterHint: 'Pages are turned into images: big savings, but text can no longer be selected or searched. Best for scans.',
+    rasterHint: 'Keeps text selectable and searchable; only the embedded pictures are recompressed. A stronger level means lower resolution and quality.',
     lossless: 'Lossless',
     light: 'Light',
     recommended: 'Recommended',
@@ -420,6 +420,7 @@ export const en = {
     addHint: 'Several images become one PDF, in this order',
     onePdf: 'Add one PDF at a time (or only images).',
     language: 'Language',
+    chineseSimplified: 'Simplified Chinese',
     polishEnglish: 'Polish + English',
     polish: 'Polish',
     english: 'English',
@@ -595,13 +596,6 @@ export const en = {
       'Use any tool.',
       `Every request goes to ${host}, or is a blob: or data: URL built in memory. None of them carries your file. Anything else would show up as blocked, with a Content-Security-Policy error in the Console.`,
     ],
-  },
-
-  supportNote: {
-    savedTime: 'Saved you some time?',
-    star: 'Star it on GitHub',
-    kofi: 'Support on Ko-fi',
-    dismiss: 'Dismiss',
   },
 
   editor: {

@@ -478,18 +478,18 @@ export const TOOL_PAGES: Record<ToolId, ToolPage> = {
       description: 'Make a PDF smaller for e-mail or upload limits, in your browser: a lossless repack, or three stronger levels for scans. See the size before and after.',
       h1: 'Compress a PDF',
       intro: [
-        'Two approaches. Lossless repacks the file and keeps text and quality intact; savings are usually modest. Light, Recommended and Strong turn each page into a compressed image (150, 120 or 85 dpi), which shrinks scanned documents a lot.',
-        'The stronger levels are best for scans and photos: after them, text can no longer be selected or searched. You see the size before and after, so you can keep the original if the saving is small.',
+        'Two approaches. Lossless repacks the file and keeps text and quality intact; savings are usually modest. Light, Recommended and Strong keep the text, links and forms and recompress only the embedded pictures, at a lower resolution and JPEG quality at each step.',
+        'The stronger levels are best for scans and photos. Text stays selectable and searchable throughout, and you see the size before and after. If nothing gets smaller, the original file is kept.',
       ],
       steps: [
         'Drop a PDF.',
-        'Choose a level: Lossless for documents with text, Recommended or Strong for scans.',
+        'Choose a level: Lossless for a light repack, Recommended or Strong to shrink the pictures inside.',
         'Click "Compress", compare the sizes and download.',
       ],
       faq: [
-        ['Which level should I choose?', 'For a PDF made from Word or a website, try Lossless first. For scans and photographed documents, Recommended usually gives the best balance of size and readability.'],
-        ['Why can I no longer select text after compressing?', 'Light, Recommended and Strong turn pages into images. If you need searchable text, run the result through OCR, or use Lossless.'],
-        ['The file did not get smaller. Why?', 'It was already compact. Try a stronger level, or keep the original.'],
+        ['Which level should I choose?', 'For scans and photographed documents, Recommended usually gives the best balance of size and readability. For a PDF made from Word or a website, try Light first or keep the original.'],
+        ['Can I still select text after compressing?', 'Yes. Every level keeps the text, links and forms; only the embedded pictures are recompressed. Lossless does not touch the images at all.'],
+        ['The file did not get smaller. Why?', 'It may already be compact, or it has few pictures to shrink. Try a stronger level, or keep the original.'],
       ],
     },
     pl: {
@@ -498,18 +498,18 @@ export const TOOL_PAGES: Record<ToolId, ToolPage> = {
       description: 'Zmniejsz PDF do wysłania e-mailem lub przez formularz, w przeglądarce: bezstratnie albo mocniej (dla skanów). Widać rozmiar przed i po. Za darmo.',
       h1: 'Zmniejsz rozmiar pliku PDF',
       intro: [
-        'Dwa podejścia. Poziom „Bezstratnie” zapisuje plik na nowo i zachowuje tekst oraz jakość; oszczędność jest zwykle niewielka. Poziomy „Lekko”, „Zalecane” i „Mocno” zamieniają każdą stronę w skompresowany obraz (150, 120 lub 85 dpi), co mocno zmniejsza zeskanowane dokumenty.',
-        'Mocniejsze poziomy najlepiej sprawdzają się przy skanach i zdjęciach: po nich tekstu nie da się już zaznaczać ani wyszukiwać. Widzisz rozmiar przed i po, więc jeśli zysk jest mały, możesz zostać przy oryginale.',
+        'Dwa podejścia. Poziom „Bezstratnie” zapisuje plik na nowo i zachowuje tekst oraz jakość; oszczędność jest zwykle niewielka. Poziomy „Lekko”, „Zalecane” i „Mocno” zachowują tekst, linki i formularze, a kompresują tylko osadzone obrazy, z coraz niższą rozdzielczością i jakością JPEG.',
+        'Mocniejsze poziomy najlepiej sprawdzają się przy skanach i zdjęciach. Tekst pozostaje do zaznaczania i wyszukiwania, a rozmiar przed i po widać od razu. Jeśli nic się nie zmniejszy, zostaje oryginał.',
       ],
       steps: [
         'Upuść plik PDF.',
-        'Wybierz poziom: „Bezstratnie” dla dokumentów z tekstem, „Zalecane” lub „Mocno” dla skanów.',
+        'Wybierz poziom: „Bezstratnie” do lekkiego przepakowania, „Zalecane” lub „Mocno”, aby zmniejszyć obrazy w środku.',
         'Kliknij „Kompresuj”, porównaj rozmiary i pobierz plik.',
       ],
       faq: [
-        ['Który poziom wybrać?', 'Dla PDF z Worda lub strony internetowej najpierw spróbuj poziomu „Bezstratnie”. Dla skanów i zdjęć dokumentów poziom „Zalecane” zwykle daje najlepszy kompromis między rozmiarem a czytelnością.'],
-        ['Dlaczego po kompresji nie mogę zaznaczyć tekstu?', 'Poziomy „Lekko”, „Zalecane” i „Mocno” zamieniają strony w obrazy. Jeśli potrzebujesz tekstu, przepuść wynik przez OCR albo użyj poziomu „Bezstratnie”.'],
-        ['Plik się nie zmniejszył. Dlaczego?', 'Był już dobrze skompresowany. Spróbuj mocniejszego poziomu albo zostaw oryginał.'],
+        ['Który poziom wybrać?', 'Dla skanów i zdjęć dokumentów poziom „Zalecane” zwykle daje najlepszy kompromis między rozmiarem a czytelnością. Dla PDF z Worda lub strony internetowej najpierw spróbuj „Lekko” albo zostaw oryginał.'],
+        ['Czy po kompresji tekst nadal da się zaznaczyć?', 'Tak. Każdy poziom zachowuje tekst, linki i formularze; ponownie kompresowane są tylko osadzone obrazy. Poziom „Bezstratnie” w ogóle nie zmienia obrazów.'],
+        ['Plik się nie zmniejszył. Dlaczego?', 'Może być już dobrze skompresowany albo mieć mało obrazów do zmniejszenia. Spróbuj mocniejszego poziomu albo zostaw oryginał.'],
       ],
     },
   },
@@ -519,11 +519,11 @@ export const TOOL_PAGES: Record<ToolId, ToolPage> = {
     en: {
       name: 'OCR PDF',
       title: 'OCR PDF free: searchable scans | Nyxiontech PDF Tools',
-      description: 'Turn scanned PDFs and photos of documents into searchable PDFs with selectable text. Polish and English, runs on your device with Tesseract. Free.',
+      description: 'Turn scanned PDFs and photos into searchable PDFs with selectable text. Simplified Chinese, Polish, English; runs on your device with Tesseract.',
       h1: 'OCR: make a scanned PDF searchable',
       intro: [
         'A scan is just a picture of text: you cannot search it, select it or copy from it. OCR (optical character recognition) reads the words on each page and adds them as an invisible text layer over the unchanged image, so the PDF looks exactly the same but Ctrl+F, copy and paste work.',
-        'It recognises Polish and English with Tesseract, running entirely on your device. Choose Fast, Accurate (300 dpi, about 10 seconds per page) or Small print. Pages that already contain text can be skipped, and photos of documents become one PDF.',
+        'It recognises Simplified Chinese, Polish and English with Tesseract, running entirely on your device. Choose Fast, Accurate (300 dpi, about 10 seconds per page) or Small print. Pages that already contain text can be skipped, and photos of documents become one PDF.',
       ],
       steps: [
         'Drop a scanned PDF, or several photos of pages (they become one PDF in the order shown).',
@@ -531,7 +531,7 @@ export const TOOL_PAGES: Record<ToolId, ToolPage> = {
         'Click "Recognise text" and download the searchable PDF, or copy the recognised text.',
       ],
       faq: [
-        ['Which languages are supported?', 'Polish and English, separately or together.'],
+        ['Which languages are supported?', 'Simplified Chinese, Polish and English. Polish and English can also be used together.'],
         ['Does OCR change how the PDF looks?', 'No. The page images stay untouched; the text is added as an invisible layer on top.'],
         ['How long does it take?', 'About 10 seconds per page at the Accurate setting, depending on your computer. The first run in the browser also loads the language data from this site.'],
       ],
@@ -539,11 +539,11 @@ export const TOOL_PAGES: Record<ToolId, ToolPage> = {
     pl: {
       name: 'OCR PDF',
       title: 'OCR PDF po polsku za darmo: skan na tekst | Nyxiontech',
-      description: 'Zamień zeskanowany PDF lub zdjęcia dokumentów w PDF z wyszukiwalnym tekstem. Język polski i angielski, działa na Twoim komputerze. Za darmo.',
+      description: 'Zamień zeskanowany PDF lub zdjęcia dokumentów w PDF z wyszukiwalnym tekstem. Chiński uproszczony, polski i angielski, na Twoim komputerze.',
       h1: 'OCR: rozpoznaj tekst w zeskanowanym PDF',
       intro: [
         'Skan to tylko obraz tekstu: nie da się go przeszukać, zaznaczyć ani skopiować. OCR (optyczne rozpoznawanie znaków) odczytuje słowa na każdej stronie i dodaje je jako niewidoczną warstwę tekstu nad niezmienionym obrazem. PDF wygląda tak samo, ale działa Ctrl+F, kopiowanie i wklejanie.',
-        'Rozpoznaje język polski i angielski (silnik Tesseract), w całości na Twoim urządzeniu. Wybierz tryb szybki, dokładny (300 dpi, około 10 sekund na stronę) albo do drobnego druku. Strony, które już mają tekst, mogą zostać pominięte, a zdjęcia dokumentów łączą się w jeden PDF.',
+        'Rozpoznaje chiński uproszczony, polski i angielski (silnik Tesseract), w całości na Twoim urządzeniu. Wybierz tryb szybki, dokładny (300 dpi, około 10 sekund na stronę) albo do drobnego druku. Strony, które już mają tekst, mogą zostać pominięte, a zdjęcia dokumentów łączą się w jeden PDF.',
       ],
       steps: [
         'Upuść zeskanowany PDF albo kilka zdjęć stron (powstanie z nich jeden PDF w podanej kolejności).',
@@ -551,7 +551,7 @@ export const TOOL_PAGES: Record<ToolId, ToolPage> = {
         'Kliknij „Rozpoznaj tekst” i pobierz przeszukiwalny PDF albo skopiuj rozpoznany tekst.',
       ],
       faq: [
-        ['Jakie języki są obsługiwane?', 'Polski i angielski, osobno lub razem.'],
+        ['Jakie języki są obsługiwane?', 'Chiński uproszczony, polski i angielski. Polski i angielski można też łączyć.'],
         ['Czy OCR zmienia wygląd PDF?', 'Nie. Obrazy stron pozostają nietknięte, a tekst jest dodawany jako niewidoczna warstwa.'],
         ['Ile to trwa?', 'Około 10 sekund na stronę w trybie dokładnym, zależnie od komputera. Przy pierwszym użyciu w przeglądarce pobierane są też dane języka z tej strony.'],
       ],

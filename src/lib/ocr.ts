@@ -19,7 +19,7 @@ import { embedRegistryFont, viewToPdf, visibleBox } from './export';
 import { closePdf, normalizeRotation, openPdf } from './pdfjs';
 import { loadPdf } from './pdfTools';
 
-export type OcrLanguage = 'pol' | 'eng';
+export type OcrLanguage = 'pol' | 'eng' | 'chi_sim';
 
 const vendor = (path: string) => new URL(`${import.meta.env.BASE_URL}vendor/${path}`, window.location.origin).href;
 

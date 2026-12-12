@@ -66,67 +66,7 @@ test.describe('privacy indicator', () => {
   });
 });
 
-test.describe('support note', () => {
-  test('appears after a download, can be dismissed, and stays away for the session', async ({ page }) => {
-    const violations = cspViolations(page);
-    await openTool(page, 'merge');
-    const note = page.locator('.support-note');
-    await expect(note).toHaveCount(0);
-
-    await page.locator('.file-drop input').setInputFiles([fixture('invoice.pdf'), fixture('invoice-changed.pdf')]);
-    await run(page);
-    // Results alone (no save yet) don't show it.
-    await page.waitForTimeout(1000);
-    await expect(note).toHaveCount(0);
-
-    await downloadResult(page);
-    await expect(note).toBeVisible();
-    await expect(page.locator('.support-note-region')).toHaveAttribute('aria-live', 'polite');
-    await expect(note.getByRole('link', { name: 'Star it on GitHub' })).toHaveAttribute('href', /github\.com\/jurecki007\/nyxiontech-tools$/);
-    await expect(note.getByRole('link', { name: 'Support on Ko-fi' })).toHaveAttribute('href', 'https://ko-fi.com/nyxiontech');
-    await expect(note.getByRole('link', { name: 'Star it on GitHub' })).toHaveAttribute('target', '_blank');
-
-    await note.getByRole('button', { name: 'Dismiss' }).click();
-    await expect(note).toHaveCount(0);
-
-    await downloadResult(page);
-    await page.waitForTimeout(1500);
-    await expect(note).toHaveCount(0);
-    expect(violations).toEqual([]);
-  });
-
-  test('shows at most once per session even when not dismissed', async ({ page }) => {
-    await openTool(page, 'merge');
-    await page.locator('.file-drop input').setInputFiles([fixture('invoice.pdf'), fixture('invoice-changed.pdf')]);
-    await run(page);
-    await downloadResult(page);
-    await expect(page.locator('.support-note')).toBeVisible();
-
-    // Same tab, same session: a reload keeps sessionStorage.
-    await page.reload();
-    await page.locator('.file-drop input').setInputFiles([fixture('invoice.pdf'), fixture('invoice-changed.pdf')]);
-    await run(page);
-    await downloadResult(page);
-    await page.waitForTimeout(1500);
-    await expect(page.locator('.support-note')).toHaveCount(0);
-  });
-
-  test('stays away for a week after being dismissed, in a new session too', async ({ page }) => {
-    await page.goto('/');
-    await page.evaluate(() => localStorage.setItem('nyxiontech-pdf-tools:pref:supportNote.dismissedAt', String(Date.now() - 6 * 86_400_000)));
-    await openTool(page, 'merge');
-    await page.locator('.file-drop input').setInputFiles([fixture('invoice.pdf'), fixture('invoice-changed.pdf')]);
-    await run(page);
-    await downloadResult(page);
-    await page.waitForTimeout(1500);
-    await expect(page.locator('.support-note')).toHaveCount(0);
-
-    // Eight days later it may appear again.
-    await page.evaluate(() => localStorage.setItem('nyxiontech-pdf-tools:pref:supportNote.dismissedAt', String(Date.now() - 8 * 86_400_000)));
-    await downloadResult(page);
-    await expect(page.locator('.support-note')).toBeVisible();
-  });
-
+test.describe('support links', () => {
   test('the sidebar links to GitHub for a star and to Ko-fi', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.nav-links a', { hasText: 'Star on GitHub' })).toHaveAttribute('href', 'https://github.com/jurecki007/nyxiontech-tools');

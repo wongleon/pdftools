@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { LayoutDashboard, RefreshCw, Search } from 'lucide-react';
 import { AboutDialog, type AboutTab } from './AboutDialog';
 import { Home } from './Home';
-import { SupportNote } from './SupportNote';
 import { APP_NAME, APP_SHORT_NAME, REPO_URL } from '../config';
 import { externalLink } from '../lib/desktop';
 import { en } from '../i18n/en';
@@ -77,7 +76,6 @@ export function Shell({ ctx, onOpenProject, error, onDismissError }: { ctx: Util
         {utility ? <utility.Component key={utility.id} ctx={ctx} /> : <Home ctx={ctx} onOpenProject={onOpenProject} />}
       </main>
       {about && <AboutDialog initialTab={about} updates={updates} onClose={closeAbout} />}
-      <SupportNote />
     </div>
   );
 }

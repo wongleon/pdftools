@@ -22,7 +22,7 @@ copy(join(nm, 'tesseract.js/dist/worker.min.js'), join(out, 'tesseract/worker.mi
 for (const f of readdirSync(join(nm, 'tesseract.js-core'))) {
   if (/^tesseract-core.*\.wasm\.js$/.test(f)) copy(join(nm, 'tesseract.js-core', f), join(out, 'tesseract-core', f));
 }
-for (const lang of ['pol', 'eng']) {
+for (const lang of ['pol', 'eng', 'chi_sim']) {
   copy(join(nm, `@tesseract.js-data/${lang}/4.0.0_best_int/${lang}.traineddata.gz`), join(out, 'tessdata', `${lang}.traineddata.gz`));
 }
 

@@ -341,7 +341,7 @@ const GUIDES_EN_PL: Guide[] = [
 
       { h2: 'Krok 4: zmniejsz plik do wysłania e-mailem' },
       {
-        p: '[Kompresuj PDF](/pl/kompresuj-pdf) ma tryb bezstratny (Lossless), który zachowuje tekst, także ten dodany przez OCR, oraz trzy mocniejsze poziomy: Light, Recommended i Strong. Te zamieniają każdą stronę w obraz (150, 120 lub 85 dpi) i usuwają warstwę tekstu. Jeśli skany są za duże i potrzebujesz mocniejszej kompresji, zrób ją przed OCR, a dopiero potem rozpoznaj tekst. Przy niższej rozdzielczości OCR może mylić się częściej, więc sprawdź wynik.',
+        p: '[Kompresuj PDF](/pl/kompresuj-pdf) ma tryb bezstratny (Lossless), który zachowuje tekst, także ten dodany przez OCR, oraz trzy mocniejsze poziomy: Light, Recommended i Strong. Te zachowują tekst, linki i formularze, a kompresują tylko osadzone obrazy, z coraz niższą rozdzielczością i jakością JPEG. Jeśli skany są za duże, wybierz mocniejszy poziom, a wynik sprawdź w powiększeniu.',
       },
 
       { h2: 'Krok 5: usuń zbędne dane i zabezpiecz hasłem' },
@@ -631,8 +631,8 @@ const GUIDES_EN_PL: Guide[] = [
       {
         ul: [
           '**Scans and photographed documents.** Every page is a picture, often at a high resolution. These shrink the most.',
-          '**Documents with large photos**, such as reports and brochures. They shrink, but turning their pages into images costs the text.',
-          '**Text documents exported from a word processor or a website.** They are usually small already. Turning their pages into images can make them bigger, not smaller.',
+          '**Documents with large photos**, such as reports and brochures. They shrink, and the text stays selectable.',
+          '**Text documents exported from a word processor or a website.** They are usually small already and may have few pictures, so compression saves little.',
         ],
       },
 
@@ -641,28 +641,28 @@ const GUIDES_EN_PL: Guide[] = [
       {
         ul: [
           '**Lossless** repacks the structure of the file and keeps the text, links, forms and quality. Savings are usually small, sometimes none.',
-          '**Light**, **Recommended** and **Strong** render every page as a JPEG image, at 150, 120 and 85 dpi, with stronger JPEG compression at each step, and build a new PDF from those images.',
+          '**Light**, **Recommended** and **Strong** keep the text, links and forms and recompress only the embedded pictures, at a lower resolution and JPEG quality at each step.',
         ],
       },
       {
-        p: 'After Light, Recommended or Strong, text can no longer be selected or searched, links and form fields are gone, and the document properties are not carried over. Strong suits pages that only need to be read on screen; small print can become hard to read.',
+        p: 'Compression keeps the text, links and form fields. Strong shrinks the pictures the most; if a scan looks too soft, go back to a lighter level.',
       },
 
       { h2: 'Step by step' },
       {
         ol: [
           'Open [Compress PDF](/en/compress-pdf) and drop the file on **Choose a PDF**.',
-          'Under **Level**, choose **Lossless** for a text document or **Recommended** for a scan.',
+          'Under **Level**, choose **Recommended** or **Strong** to shrink the pictures inside; **Lossless** only repacks the file and does not touch them.',
           'Click **Compress**. The tool shows the size before and after and how much smaller the result is. If the file did not get smaller, it says so: try a stronger level, or keep the original.',
           'Open the result and zoom in on the smallest print, a signature or a stamp. If it is hard to read, go back and try **Light**.',
           'Click **Download**. The new file name ends in `_compressed`.',
         ],
       },
-      { p: 'Every page is rendered on your own device, so a long scan takes a while on an older phone or laptop. The progress is shown while it works.' },
+      { p: 'Every picture is re-encoded on your own device, so nothing is uploaded. The progress is shown while it works.' },
 
-      { h2: 'Make a compressed scan searchable again' },
+      { h2: 'Make a scan searchable' },
       {
-        p: 'If the recipient needs to search or copy the text, run the compressed file through [OCR](/en/ocr-pdf), which recognises Polish and English text and adds it back as a searchable layer. Check the size again afterwards.',
+        p: 'Compression keeps any text a PDF already has. If the scan has no text layer, run the result through [OCR](/en/ocr-pdf), which recognises Polish and English text and adds it as a searchable layer.',
       },
 
       { h2: 'When compression is the wrong tool' },
@@ -677,8 +677,7 @@ const GUIDES_EN_PL: Guide[] = [
       { h2: 'What this tool cannot do' },
       {
         ul: [
-          'It cannot recompress the photos inside a PDF and keep the text. The image levels turn whole pages into pictures, and Lossless leaves images as they are.',
-          'It does not remove or shrink embedded fonts.',
+          'It recompresses the pictures inside a PDF and keeps the text; it cannot remove or shrink embedded fonts or rebuild the document structure the way desktop tools do.',
           'There is no target size: you pick a level and see the result.',
           'A password-protected PDF has to be unlocked first with [Unlock PDF](/en/unlock-pdf). Protect the compressed file again with [Protect PDF](/en/protect-pdf) if it needs a password.',
         ],
@@ -1152,7 +1151,7 @@ const GUIDES_EN_PL: Guide[] = [
         p: 'Skan umowy albo komplet faktur potrafi mieć kilkadziesiąt megabajtów i serwer pocztowy odbija wiadomość. Ten poradnik pokazuje, ile naprawdę można wysłać u polskich dostawców, dlaczego deklarowany limit bywa mniejszy, niż się wydaje, i jak zmniejszyć plik narzędziem [Kompresuj PDF](/pl/kompresuj-pdf), które działa w przeglądarce i nie wysyła dokumentu na żaden serwer.',
       },
       {
-        p: 'Jest tu też rzecz, o której kompresory online zwykle nie uprzedzają: trzy z czterech poziomów zamieniają strony w obrazy i bezpowrotnie zabierają z dokumentu warstwę tekstu. Piszemy o tym niżej, przy wyborze poziomu.',
+        p: 'Jest tu też rzecz, o której kompresory online zwykle nie uprzedzają: kompresja może zmniejszyć plik, zachowując cały tekst. Trzy mocniejsze poziomy kompresują tylko osadzone obrazy, więc tekst, linki i formularze zostają. Piszemy o tym niżej, przy wyborze poziomu.',
       },
 
       { h2: 'Ile naprawdę można wysłać' },
@@ -1236,7 +1235,7 @@ const GUIDES_EN_PL: Guide[] = [
 
       { h2: 'O czym pamiętać przy dokumentach z danymi osobowymi' },
       {
-        p: 'Kompresja zmniejsza plik, ale niczego z niego nie usuwa w sensie prawnym. Jeśli w dokumencie są dane, których odbiorca nie powinien zobaczyć, zasłoń je wcześniej narzędziem [Anonimizuj PDF](/pl/anonimizuj-pdf), a ukryte właściwości dokumentu sprawdź w [Edytuj metadane](/pl/edytuj-metadane-pdf). Zamiana stron w obrazy usuwa warstwę tekstu, ale nie jest metodą anonimizacji i nie wolno jej tak traktować: dane nadal są widoczne na obrazie.',
+        p: 'Kompresja zmniejsza plik, ale niczego z niego nie usuwa w sensie prawnym: obrazy są tylko ponownie kompresowane, a tekst zostaje. Jeśli w dokumencie są dane, których odbiorca nie powinien zobaczyć, zasłoń je wcześniej narzędziem [Anonimizuj PDF](/pl/anonimizuj-pdf), a ukryte właściwości dokumentu sprawdź w [Edytuj metadane](/pl/edytuj-metadane-pdf). Zaczernienie w narzędziu Anonimizuj PDF usuwa treść, ale samo zmniejszenie rozdzielczości obrazu nią nie jest i nie wolno go tak traktować: dane nadal są widoczne na obrazie.',
       },
       { p: '**[Otwórz narzędzie Kompresuj PDF](/pl/kompresuj-pdf)**' },
     ],
@@ -2363,7 +2362,7 @@ const GUIDES_EN_PL: Guide[] = [
         ol: [
           'Open [OCR: searchable PDF](/en/ocr-pdf) and add the file.',
           'Untick **Skip pages that already contain text**. It is ticked by default, and on this file it is the whole problem. The tool counts the characters on each page and skips any page carrying more than twenty of them. Your pages are full of characters. They are the wrong characters, but a count cannot tell, so every page is skipped and nothing happens. You will see it say so, naming the pages: "Skipped 12 page(s) that already had text".',
-          'Set **Language** to match the document. The choices are **Polish + English**, which is the default, **Polish**, and **English**. Recognition leans heavily on what words look like in a given language, so the wrong setting costs real accuracy.',
+          'Set **Language** to match the document. The choices are **Simplified Chinese**, which is the default, **Polish + English**, **Polish**, and **English**. Recognition leans heavily on what words look like in a given language, so the wrong setting costs real accuracy.',
           'Leave **Quality** on **Accurate** unless the print is small, where **Small print** is worth the wait. The settings render the page at 200, 300 and 400 dots per inch before reading it, so each step up is slower.',
           'Click **Recognise text**. It runs on your own processor, so a long document takes minutes rather than seconds, and the progress line names the page it is on.',
           'Click **Copy recognised text**. That is the text the recogniser produced, and it is the one you came for.',
@@ -2379,7 +2378,7 @@ const GUIDES_EN_PL: Guide[] = [
       },
       {
         ol: [
-          'Open [Compress PDF](/en/compress-pdf) and pick any **Level** except **Lossless**. Those levels turn each page into an image, which is normally the cost and is here the point: the broken text layer goes with it. **Lossless** only repacks the file and would leave the layer exactly where it is.',
+          'Export the pages as images with [PDF to JPG](/en/pdf-to-jpg), then build a new PDF from them with [Images to PDF](/en/image-to-pdf). The broken text layer does not survive, because the new file is pictures only. Compressing the original will not help: compression keeps the text layer now.',
           'Run the result through [OCR: searchable PDF](/en/ocr-pdf). With no text left on the pages, the skip setting no longer changes anything, although there is no harm in leaving it unticked.',
         ],
       },
@@ -2393,7 +2392,7 @@ const GUIDES_EN_PL: Guide[] = [
       { h2: 'What recognition will not do' },
       {
         ul: [
-          'It reads English and Polish. No other language is offered, and running one of them as English gives poor results.',
+          'It reads Simplified Chinese, English and Polish. No other language is offered, and running one of them as English gives poor results.',
           'Columns, tables and forms come back as lines of text in reading order, which is often not the order you wanted them in.',
           'Handwriting is not recognised.',
           'Faint print, scanning noise and tight line spacing all cost accuracy. Proofread anything that matters, digits most of all: a misread amount or account number looks perfectly plausible.',

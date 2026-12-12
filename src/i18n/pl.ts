@@ -126,7 +126,7 @@ export const pl: Messages = {
     compress: { label: 'Kompresuj PDF', description: 'Zmniejsz PDF, żeby zmieścił się w limicie e-maila lub formularza.' },
     ocr: {
       label: 'OCR: przeszukiwalny PDF',
-      description: 'Rozpoznaj tekst w skanach i zdjęciach, żeby dało się go wyszukiwać, zaznaczać i kopiować. Po polsku i angielsku.',
+      description: 'Rozpoznaj tekst w skanach i zdjęciach, żeby dało się go wyszukiwać, zaznaczać i kopiować. Po chińsku uproszczonym, polsku i angielsku.',
     },
     'images-to-pdf': { label: 'Zdjęcia do PDF', description: 'Zamień zdjęcia JPG, PNG, WebP lub HEIC z iPhone’a w jeden PDF, jedno zdjęcie na stronę.' },
     'pdf-to-images': { label: 'PDF do obrazów', description: 'Zapisz wszystkie strony albo tylko wybrane jako obrazy JPG lub PNG.' },
@@ -279,7 +279,7 @@ export const pl: Messages = {
   compress: {
     level: 'Poziom',
     losslessHint: 'Zachowuje tekst i jakość; plik jest tylko zapisywany na nowo. Oszczędność jest zwykle niewielka.',
-    rasterHint: 'Strony są zamieniane w obrazy: duża oszczędność, ale tekstu nie da się już zaznaczać ani wyszukiwać. Najlepsze do skanów.',
+    rasterHint: 'Tekst pozostaje do zaznaczania i wyszukiwania; ponownie kompresowane są tylko osadzone obrazy. Wyższy poziom oznacza niższą rozdzielczość i jakość.',
     lossless: 'Bezstratnie',
     light: 'Lekko',
     recommended: 'Zalecane',
@@ -407,6 +407,7 @@ export const pl: Messages = {
     addHint: 'Kilka zdjęć łączy się w jeden PDF, w tej kolejności',
     onePdf: 'Dodawaj po jednym pliku PDF (albo same zdjęcia).',
     language: 'Język',
+    chineseSimplified: 'Chiński uproszczony',
     polishEnglish: 'Polski + angielski',
     polish: 'Polski',
     english: 'Angielski',
@@ -583,13 +584,6 @@ export const pl: Messages = {
       'Użyj dowolnego narzędzia.',
       `Każde żądanie idzie do ${host} albo jest adresem blob: lub data: utworzonym w pamięci. Żadne z nich nie zawiera Twojego pliku. Każde inne byłoby widoczne jako zablokowane, z błędem Content-Security-Policy w konsoli.`,
     ],
-  },
-
-  supportNote: {
-    savedTime: 'Zaoszczędziliśmy Ci trochę czasu?',
-    star: 'Daj gwiazdkę na GitHubie',
-    kofi: 'Wesprzyj na Ko-fi',
-    dismiss: 'Zamknij',
   },
 
   editor: {

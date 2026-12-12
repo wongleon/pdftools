@@ -279,7 +279,7 @@ The sidebar on the main screen lists every tool, grouped and searchable. Each to
 | Edit & sign | Edit PDF, Sign PDF (draw / type / upload, with white-background removal), Fill PDF form (incl. flatten), Page numbers, Watermark, Edit metadata |
 | Organize | Merge PDF, Split PDF (every page / ranges / extract), Organize pages, Rotate PDF |
 | Optimize | Compress PDF (lossless repack, or rasterize at three levels) |
-| Convert | OCR: searchable PDF (Polish + English), Images to PDF (incl. iPhone HEIC), PDF to images, PDF to text, PDF to Word, Word to PDF |
+| Convert | OCR: searchable PDF (Simplified Chinese, Polish, English), Images to PDF (incl. iPhone HEIC), PDF to images, PDF to text, PDF to Word, Word to PDF |
 | Security | Protect PDF (AES-256, permissions), Unlock PDF, Redact PDF (find text, preset patterns, or draw boxes) |
 | Review | Compare PDFs (text diff and visual diff per page) |
 | Images | Compress & convert images (JPG/PNG/WebP, resize, strips EXIF), Remove background (on-device AI or plain colour), HEIC to JPG |
@@ -329,7 +329,7 @@ OCR and background removal load a worker, WebAssembly, language data and a model
 | Password protect / unlock | `@cantoo/pdf-lib` (maintained pdf-lib fork, loaded on demand) |
 | HEIC photos | `heic-to`, CSP build without `eval` (loaded on demand; LGPL-3.0, contains libheif/libde265, LGPL-3.0) |
 | Zip, QR codes | `fflate`, `qrcode` |
-| OCR | `tesseract.js` + `tesseract.js-core` + `@tesseract.js-data/pol`, `/eng` |
+| OCR | `tesseract.js` + `tesseract.js-core` + `@tesseract.js-data/chi_sim`, `/eng`, `/pol` |
 | Background removal | `onnxruntime-web` + U²-Net small (`assets/models`) |
 | Word | `docx` (write .docx), `mammoth` (read .docx) |
 

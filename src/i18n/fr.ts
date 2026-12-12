@@ -139,7 +139,7 @@ export const fr: Messages = {
     compress: { label: 'Compresser un PDF', description: 'Réduisez un PDF pour qu’il tienne dans la limite d’un e-mail ou d’un formulaire.' },
     ocr: {
       label: 'OCR : PDF interrogeable',
-      description: 'Reconnaissez le texte des numérisations et des photos pour pouvoir le rechercher, le sélectionner et le copier. Polonais et anglais.',
+      description: 'Reconnaissez le texte des numérisations et des photos pour pouvoir le rechercher, le sélectionner et le copier. Chinois simplifié, polonais et anglais.',
     },
     'images-to-pdf': {
       label: 'Images en PDF',
@@ -311,7 +311,7 @@ export const fr: Messages = {
     level: 'Niveau',
     losslessHint: 'Conserve le texte et la qualité ; le fichier est seulement réécrit. Le gain est généralement faible.',
     rasterHint:
-      'Les pages deviennent des images : gain important, mais le texte ne peut plus être sélectionné ni recherché. Idéal pour les numérisations.',
+      'Le texte reste sélectionnable et cherchable ; seules les images intégrées sont recompressées. Un niveau plus fort réduit la résolution et la qualité.',
     lossless: 'Sans perte',
     light: 'Léger',
     recommended: 'Recommandé',
@@ -440,6 +440,7 @@ export const fr: Messages = {
     addHint: 'Plusieurs images deviennent un seul PDF, dans cet ordre',
     onePdf: 'Ajoutez les fichiers PDF un par un (ou seulement des images).',
     language: 'Langue',
+    chineseSimplified: 'Chinois simplifié',
     polishEnglish: 'Polonais + anglais',
     polish: 'Polonais',
     english: 'Anglais',
@@ -619,13 +620,6 @@ export const fr: Messages = {
       'Utilisez n’importe quel outil.',
       `Chaque requête va vers ${host} ou est une adresse blob: ou data: créée en mémoire. Aucune ne transporte votre fichier. Toute autre apparaîtrait comme bloquée, avec une erreur Content-Security-Policy dans la console.`,
     ],
-  },
-
-  supportNote: {
-    savedTime: 'Nous vous avons fait gagner du temps ?',
-    star: 'Mettre une étoile sur GitHub',
-    kofi: 'Soutenir sur Ko-fi',
-    dismiss: 'Fermer',
   },
 
   editor: {

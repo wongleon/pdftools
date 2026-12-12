@@ -671,6 +671,7 @@ test.describe('OCR', () => {
   test('OCR turns a photo of text into a searchable PDF', async ({ page }) => {
     test.setTimeout(180_000);
     await openTool(page, 'ocr');
+    await radio(page, 'Polish + English').click();
     await page.locator('.file-drop input').setInputFiles(await makePng(page, 'scan.png', 'text', 'FAKTURA VAT 2026\nBiałystok, ul. Żurawia'));
     const { name, bytes } = await runAndDownload(page);
     expect(name).toBe('scan_ocr.pdf');
@@ -735,6 +736,7 @@ test.describe('OCR', () => {
   test('several photos become one PDF in the chosen order', async ({ page }) => {
     test.setTimeout(180_000);
     await openTool(page, 'ocr');
+    await radio(page, 'English').click();
     await drop(page).setInputFiles([await makePng(page, 'first.png', 'text', 'ALPHA PAGE'), await makePng(page, 'second.png', 'text', 'OMEGA PAGE')]);
     await page.locator('.file-list li').nth(1).getByTitle('Move up').click();
     await radio(page, 'Fast').click();
@@ -755,6 +757,7 @@ test.describe('OCR', () => {
   test('an iPhone HEIC photo is accepted next to other photos', async ({ page }) => {
     test.setTimeout(180_000);
     await openTool(page, 'ocr');
+    await radio(page, 'English').click();
     await drop(page).setInputFiles([
       { name: 'sample.heic', mimeType: 'image/heic', buffer: fs.readFileSync(staticFixture('sample.heic')) },
       await makePng(page, 'second.png', 'text', 'OMEGA PAGE'),

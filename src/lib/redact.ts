@@ -15,7 +15,8 @@ import {
   type PDFObject,
 } from 'pdf-lib';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import * as pdfjs from 'pdfjs-dist';
+// legacy 构建自带新提案方法的 polyfill，兼容缺少 Map.prototype.getOrInsertComputed 的浏览器。
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { closePdf, openPdf } from './pdfjs';
 import { loadPdf } from './pdfTools';
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Copy, FileImage, FileText, Images, Minimize2 } from 'lucide-react';
 import { imagesToPdf, type OrientationOption, type PageSizeOption } from '../lib/images';
 import { takeLaunchedImages } from '../lib/pwa';
-import { baseName, extractText, parsePageRanges, pdfBlob, pdfToImages, rasterizePdf, resavePdf } from '../lib/pdfTools';
+import { baseName, compressImages, extractText, parsePageRanges, pdfBlob, pdfToImages, resavePdf } from '../lib/pdfTools';
 import { downloadBlob, formatBytes } from '../lib/zip';
 import { FileDrop, FileList, Option, Results, RunBar, Segmented, SinglePdfInput, ToolPage, useSinglePdf, useTask, type OutputFile } from './ui';
 import type { Utility } from './types';
@@ -10,10 +10,15 @@ import { useLang, useT } from '../i18n';
 
 type CompressLevel = 'lossless' | 'light' | 'recommended' | 'strong';
 
+/**
+ * How much resolution an embedded picture may keep: images above the limit are downsized
+ * to it, and every picture is re-encoded as a JPEG at the given quality. Text is never
+ * touched, so a document made of text keeps its size instead of growing.
+ */
 const LEVELS: Record<Exclude<CompressLevel, 'lossless'>, { dpi: number; quality: number }> = {
-  light: { dpi: 150, quality: 0.8 },
-  recommended: { dpi: 120, quality: 0.65 },
-  strong: { dpi: 85, quality: 0.5 },
+  light: { dpi: 180, quality: 0.75 },
+  recommended: { dpi: 80, quality: 0.5 },
+  strong: { dpi: 60, quality: 0.35 },
 };
 
 export const compressUtility: Utility = {
@@ -53,7 +58,7 @@ export const compressUtility: Utility = {
           {...task}
           onRun={() =>
             task.run(async (progress) => {
-              const bytes = level === 'lossless' ? await resavePdf(pdf.bytes!) : await rasterizePdf(pdf.bytes!, LEVELS[level], progress);
+              const bytes = level === 'lossless' ? await resavePdf(pdf.bytes!) : await compressImages(pdf.bytes!, LEVELS[level], progress);
               setOut([{ name: `${baseName(pdf.file!.name)}_compressed.pdf`, blob: pdfBlob(bytes) }]);
             })
           }

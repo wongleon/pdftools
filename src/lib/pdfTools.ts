@@ -1,5 +1,5 @@
 // Stand-alone PDF operations behind the dashboard tools. All run in the browser.
-import { degrees, EncryptedPDFError, PDFDocument, PDFName, PDFRef, type PDFFont, type PDFPage } from 'pdf-lib';
+import { degrees, EncryptedPDFError, PDFArray, PDFDict, PDFDocument, PDFName, PDFNumber, PDFRawStream, PDFRef, decodePDFRawStream, type PDFFont, type PDFPage } from 'pdf-lib';
 import { blobBytes, embedRegistryFont, hexColor, viewToPdf, visibleBox } from './export';
 import { closePdf, normalizeRotation, openPdf, renderPageToBlob } from './pdfjs';
 import { tr } from '../i18n';
@@ -123,6 +123,167 @@ export async function rasterizePdf(
   } finally {
     void closePdf(src);
   }
+}
+
+/** An embedded image that can be re-encoded: one 8-bit RGB or gray JPEG or Flate stream, no mask. */
+interface EmbeddedImage {
+  ref: PDFRef;
+  stream: PDFRawStream;
+  width: number;
+  height: number;
+  components: number;
+  jpeg: boolean;
+  /** Width in points of the widest page that draws it, for the effective resolution. */
+  pageWidth: number;
+}
+
+/** A number from an image dictionary; indirect or unusual values read as 0 and are skipped. */
+function dictNumber(dict: PDFDict, key: string): number {
+  const value = dict.get(PDFName.of(key));
+  return value instanceof PDFNumber ? value.asNumber() : 0;
+}
+
+/** Colour components (3 for RGB, 1 for gray), or 0 when the image is not plain RGB or gray. */
+function imageComponents(dict: PDFDict, context: PDFDocument['context']): number {
+  const raw = dict.get(PDFName.of('ColorSpace'));
+  const space = raw instanceof PDFRef ? context.lookup(raw) : raw;
+  if (space?.toString() === '/DeviceRGB') return 3;
+  if (space?.toString() === '/DeviceGray') return 1;
+  // ICCBased: [/ICCBased <profile>] or a profile used directly, whose /N is the component count.
+  const profile = space instanceof PDFArray ? context.lookup(space.asArray()[1]) : space;
+  const profileDict = profile instanceof PDFRawStream ? profile.dict : profile instanceof PDFDict ? profile : undefined;
+  const n = profileDict?.get(PDFName.of('N'))?.toString();
+  if (n === '3') return 3;
+  if (n === '1') return 1;
+  return 0;
+}
+
+/**
+ * The width in points of the widest page that draws an image, keyed by object reference.
+ * A page's own XObject resources are enough for the usual case of one image per page.
+ */
+function imagePageWidths(doc: PDFDocument): Map<string, number> {
+  const widths = new Map<string, number>();
+  for (const page of doc.getPages()) {
+    const resources = page.node.Resources();
+    const xobjects = resources?.lookup(PDFName.of('XObject'));
+    if (!(xobjects instanceof PDFDict)) continue;
+    const width = page.getWidth();
+    for (const [, value] of xobjects.entries()) {
+      if (!(value instanceof PDFRef)) continue;
+      const key = `${value.objectNumber} ${value.generationNumber}`;
+      widths.set(key, Math.max(widths.get(key) ?? 0, width));
+    }
+  }
+  return widths;
+}
+
+/** Draws an image at the resolution a page needs and encodes it as a JPEG. */
+async function reencodeImage(img: EmbeddedImage, opts: { dpi: number; quality: number }): Promise<{ bytes: Uint8Array; width: number; height: number } | null> {
+  // Images smaller than the target stay at their size: a logo is not a page scan.
+  const pageWidth = img.pageWidth || 612;
+  const targetWidth = Math.min(img.width, Math.round((pageWidth / 72) * opts.dpi));
+  const scale = targetWidth >= img.width ? 1 : targetWidth / img.width;
+  const width = Math.max(1, Math.round(img.width * scale));
+  const height = Math.max(1, Math.round(img.height * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.imageSmoothingQuality = 'high';
+  if (img.jpeg) {
+    // No EXIF rotation: a PDF viewer draws the stored pixels as they are, and so must we.
+    const bitmap = await createImageBitmap(new Blob([blobBytes(img.stream.contents)], { type: 'image/jpeg' }), { imageOrientation: 'none' });
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close();
+  } else {
+    const raw = decodePDFRawStream(img.stream).decode();
+    if (raw.length < img.width * img.height * img.components) return null;
+    const source = document.createElement('canvas');
+    source.width = img.width;
+    source.height = img.height;
+    const sourceCtx = source.getContext('2d');
+    if (!sourceCtx) return null;
+    const data = sourceCtx.createImageData(img.width, img.height);
+    for (let i = 0, p = 0; i < img.width * img.height; i++, p += img.components) {
+      const o = i * 4;
+      if (img.components === 3) {
+        data.data[o] = raw[p];
+        data.data[o + 1] = raw[p + 1];
+        data.data[o + 2] = raw[p + 2];
+      } else {
+        data.data[o] = data.data[o + 1] = data.data[o + 2] = raw[p];
+      }
+      data.data[o + 3] = 255;
+    }
+    sourceCtx.putImageData(data, 0, 0);
+    ctx.drawImage(source, 0, 0, width, height);
+  }
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', opts.quality));
+  if (!blob) return null;
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), width, height };
+}
+
+/**
+ * Image compression that keeps the document: text, links and vector drawing stay as they
+ * are, and only the embedded pictures are re-encoded as smaller JPEGs, downsized to the
+ * resolution the page actually needs. Images that would grow, carry a mask, or use a colour
+ * space the canvas cannot reproduce are left untouched. When nothing could be made smaller,
+ * the original file is returned unchanged.
+ */
+export async function compressImages(
+  bytes: Uint8Array,
+  opts: { dpi: number; quality: number },
+  onProgress?: (done: number, total: number) => void,
+): Promise<Uint8Array> {
+  const doc = await loadPdf(bytes);
+  const pageWidths = imagePageWidths(doc);
+  const images: EmbeddedImage[] = [];
+  for (const [ref, obj] of doc.context.enumerateIndirectObjects()) {
+    if (!(obj instanceof PDFRawStream) || obj.dict.get(PDFName.of('Subtype')) !== PDFName.of('Image')) continue;
+    const dict = obj.dict;
+    if (dict.get(PDFName.of('SMask')) || dict.get(PDFName.of('Mask')) || dict.get(PDFName.of('Decode'))) continue;
+    const filter = dict.get(PDFName.of('Filter'));
+    const kinds = filter instanceof PDFArray ? filter.asArray().map((f) => f.toString()) : filter ? [filter.toString()] : [];
+    if (kinds.length !== 1 || (kinds[0] !== '/DCTDecode' && kinds[0] !== '/FlateDecode')) continue;
+    if (dictNumber(dict, 'BitsPerComponent') !== 8) continue;
+    const width = dictNumber(dict, 'Width');
+    const height = dictNumber(dict, 'Height');
+    const components = imageComponents(dict, doc.context);
+    if (!width || !height || !components) continue;
+    images.push({
+      ref,
+      stream: obj,
+      width,
+      height,
+      components,
+      jpeg: kinds[0] === '/DCTDecode',
+      pageWidth: pageWidths.get(`${ref.objectNumber} ${ref.generationNumber}`) ?? 0,
+    });
+  }
+
+  let madeSmaller = 0;
+  for (const [i, image] of images.entries()) {
+    onProgress?.(i, images.length);
+    const smaller = await reencodeImage(image, opts);
+    // A re-encoded image that grew is not worth the quality it costs.
+    if (!smaller || smaller.bytes.length >= image.stream.contents.length) continue;
+    const dict = image.stream.dict.clone(doc.context);
+    dict.set(PDFName.of('Width'), PDFNumber.of(smaller.width));
+    dict.set(PDFName.of('Height'), PDFNumber.of(smaller.height));
+    dict.set(PDFName.of('Filter'), PDFName.of('DCTDecode'));
+    dict.set(PDFName.of('ColorSpace'), PDFName.of('DeviceRGB'));
+    dict.set(PDFName.of('BitsPerComponent'), PDFNumber.of(8));
+    dict.set(PDFName.of('Length'), PDFNumber.of(smaller.bytes.length));
+    dict.delete(PDFName.of('DecodeParms'));
+    doc.context.assign(image.ref, PDFRawStream.of(dict, smaller.bytes));
+    madeSmaller++;
+  }
+  onProgress?.(images.length, images.length);
+  if (!madeSmaller) return bytes;
+  const out = await doc.save({ useObjectStreams: true });
+  return out.length < bytes.length ? out : bytes;
 }
 
 export async function pdfToImages(

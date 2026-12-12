@@ -229,7 +229,8 @@ test.describe('static tool pages', () => {
   // Language is deliberately not asserted. One Polish guide points at the English redaction
   // guide on purpose, and says in the sentence that it is in English.
   test('every link in a guide points at a real page, and no guide stands on its own', () => {
-    const pages = [...LANGS.map(homePath), ...LANGS.map(guidesPath), ...TOOL_IDS.flatMap((id) => LANGS.map((l) => toolPath(id, l))), ...GUIDES.map((g) => g.path)];
+    const ALL_LANGS: Lang[] = ['zh', 'en', 'pl'];
+    const pages = [...ALL_LANGS.map(homePath), ...ALL_LANGS.map(guidesPath), ...TOOL_IDS.flatMap((id) => ALL_LANGS.map((l) => toolPath(id, l))), ...GUIDES.map((g) => g.path)];
     const linkedFrom = new Map<string, string[]>();
     for (const g of GUIDES) {
       const text = g.blocks.flatMap((b) => ('p' in b ? [b.p] : 'ul' in b ? b.ul : 'ol' in b ? b.ol : [])).join(' ');
