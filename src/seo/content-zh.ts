@@ -511,7 +511,7 @@ export const TOOL_ZH: Record<ToolId, PageCopy> = {
 
   qr: {
     name: '二维码生成器',
-    title: '免费二维码生成器，无追踪 | Nyxiontech',
+    title: '免费二维码生成器，无追踪',
     description: '为链接、Wi-Fi、联系人名片、邮件或文本生成二维码，可下载 PNG 或 SVG。静态码：无追踪、不过期、无需注册。',
     h1: '二维码生成器',
     intro: [

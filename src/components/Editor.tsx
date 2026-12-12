@@ -236,10 +236,6 @@ export function Editor({ initial, initialTool, onClose }: { initial: Project; in
         <button className="icon-btn" title={t.editor.back} onClick={() => void close()}>
           <ArrowLeft size={18} />
         </button>
-        <div className="brand small">
-          NYXION<b>TECH</b>
-          <i>.</i>
-        </div>
         <input className="name-input" value={name} onChange={(e) => setName(e.target.value)} title={t.editor.fileName} />
 
         <div className="tool-group">
